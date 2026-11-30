@@ -1,0 +1,29 @@
+name: Log Insights tests
+on:
+  push:
+    paths:
+      - 'log-insights/**'
+      - '.github/workflows/log-insights.yml'
+  pull_request:
+    paths:
+      - 'log-insights/**'
+      - '.github/workflows/log-insights.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12', '3.14']
+    defaults:
+      run:
+        working-directory: log-insights
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
