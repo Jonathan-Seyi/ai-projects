@@ -44,7 +44,26 @@ A responsive, offline-first JavaScript dashboard for tracking job applications, 
 
 ---
 
+### Task API
+Node.js REST API with CRUD, filtering, pagination, optional JSON persistence and OpenAPI documentation.
+
+[View Project](./task-api)
+
+### Log Insights
+Python CLI for HTTP log aggregation, latency statistics and input validation.
+
+[View Project](./log-insights)
+
+### Expense API
+ASP.NET Core minimal API for expense CRUD and date-range category totals, with HTTP smoke checks.
+
+[View Project](./expense-api)
+
+---
+
 ## 🛠 Tech Stack
+- C# / ASP.NET Core
+- Node.js
 - Python  
 - JavaScript (ES modules)  
 - HTML / CSS  
