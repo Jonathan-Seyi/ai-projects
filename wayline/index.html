@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wayline · Port Alder transit planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="network.js" defer></script>
+  <script src="router.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M6 9v17a6 6 0 0 0 12 0V16a5 5 0 0 1 10 0v10a5 5 0 0 0 5 5h2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="6" cy="8" r="4"/><circle cx="34" cy="31" r="4"/>
+      </svg>
+      <span class="brand">Wayline</span><span class="city">Port Alder Transit</span>
+      <button id="guide" type="button">How it works</button>
+      <button id="reset" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
+        Reset<span class="wide"> demo</span>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="title">
+      <h1>Plan a trip</h1>
+      <span>Fictional network · Timetable simulation</span>
+    </div>
+    <div class="controls panel">
+      <label for="from">From<select id="from"></select></label>
+      <button id="swap" type="button" aria-label="Swap origin and destination" title="Swap stations">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>
+      </button>
+      <label for="to">To<select id="to"></select></label>
+      <label for="leave">Leave at<input type="time" id="leave" value="08:00" required></label>
+      <label for="transfer">Minimum transfer
+        <select id="transfer">
+          <option value="0">0 min</option>
+          <option value="3" selected>3 min</option>
+          <option value="5">5 min</option>
+          <option value="10">10 min</option>
+        </select>
+      </label>
+    </div>
+    <div class="workspace">
+      <section class="panel routes" aria-label="Trip options">
+        <h2>Trip options</h2>
+        <div id="choices"></div>
+        <div id="details" aria-live="polite" aria-atomic="true"></div>
+      </section>
+      <section class="panel map" aria-label="Network diagram and line controls">
+        <div class="map-heading">
+          <h2>Network map</h2>
+          <span id="status" aria-live="polite"></span>
+          <button type="button" id="zoom" aria-pressed="false">Enlarge</button>
+        </div>
+        <div class="viewport" tabindex="0" aria-label="Scrollable schematic">
+          <svg id="diagram" viewBox="0 0 834 500" role="img" aria-labelledby="mapTitle mapDesc">
+            <title id="mapTitle">Port Alder transit network</title>
+            <desc id="mapDesc">Five lines connect seventeen stations. The active route is highlighted. The itinerary lists the times and transfer stations.</desc>
+            <defs>
+              <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="1" fill="#d8dfdc"/>
+              </pattern>
+            </defs>
+            <rect width="834" height="500" fill="url(#dots)"/>
+            <path fill="#e4efdd" d="M0 10H110L139 39V105L109 139H0ZM509 99H595L623 127V151H481V126ZM604 394H636L669 427V500H604L570 463V427Z"/>
+            <path stroke="#d3e9f5" stroke-width="42" fill="none" d="M382 522C323 459 386 381 465 335S667 290 681 165S751 60 862 32"/>
+            <path stroke="#d3e9f5" stroke-width="18" fill="none" d="M-10 300C200 248 272 418 452 343"/>
+            <text x="501" y="328" class="water" transform="rotate(-15 501 328)">ALDER RIVER</text>
+            <g id="tracks"></g>
+            <g id="stations"></g>
+          </svg>
+        </div>
+        <div class="service">
+          <p>Toggle a line to simulate a service closure.</p>
+          <div id="lines"></div>
+        </div>
+      </section>
+    </div>
+    <noscript>Turn on JavaScript to calculate journeys.</noscript>
+  </main>
+  <dialog id="help" aria-labelledby="help-heading">
+    <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+    <h2 id="help-heading">How Wayline works</h2>
+    <p>Pick a departure time and two stations. Each option gives you an earlier arrival or fewer transfers. Select an option to trace it on the map.</p>
+    <p>The transfer setting is the minimum number of minutes needed between trains. It does not apply to your first boarding. Your total time includes every wait.</p>
+    <p>Try suspending Harbour, then restore it and give yourself five minutes to change trains. Watch what happens to the 08:00 trip from West Park to Airport.</p>
+    <table>
+      <caption>Departures from either end of each line</caption>
+      <thead><tr><th>Line</th><th>First</th><th>Last</th><th>Every</th></tr></thead>
+      <tbody id="timetable"></tbody>
+    </table>
+    <p>All stations and schedules are fictional. Wayline runs offline and searches one service day at a time.</p>
+  </dialog>
+</body>
+</html>
