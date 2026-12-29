@@ -1,0 +1,34 @@
+name: Wayline
+on:
+  pull_request:
+    paths: ['wayline/**', '.github/workflows/wayline.yml']
+  push:
+    paths: ['wayline/**', '.github/workflows/wayline.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: wayline
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Check the router against an independent timetable
+        run: node --test test/router.test.js
+      - name: Install browser test driver
+        run: npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright-core@1.62.1
+      - name: Check desktop and phone layouts in offline Chrome
+        run: node test/browser.cjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wayline-previews
+          path: wayline/wayline-*.png
+          if-no-files-found: error
+          retention-days: 7
