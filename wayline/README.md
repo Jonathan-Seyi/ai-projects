@@ -2,9 +2,13 @@
 
 What if a faster trip requires changing trains, but you need more time to reach the next platform? Wayline compares arrival times and transfers, then redraws the route when service changes. Port Alder is a fictional network of 17 stations and five bidirectional lines.
 
+[![Wayline showing the 24-minute route from West Park to Airport and a 32-minute direct alternative](./docs/desktop.png)](./docs/desktop.png)
+
+[Phone layout](./docs/mobile.png) · [Route search](./router.js) · [Independent simulation](./test/router.test.js) · [CI runs](https://github.com/Jonathan-Seyi/ai-projects/actions/workflows/wayline.yml)
+
 ## Try it in a minute
 
-Open [index.html](./index.html) from a local copy of this directory in a modern browser. The page runs offline, with no server, account, API token or build step.
+[Download the portfolio ZIP](https://github.com/Jonathan-Seyi/ai-projects/archive/refs/heads/main.zip), extract it and open `wayline/index.html` in a modern browser. The page runs offline, with no server, account, API token or build step.
 
 1. Keep the initial 08:00 departure from West Park to Airport. Take Crosscity at 08:02 and change at Central. The Harbour train leaves at 08:14 and reaches Airport at **08:24**.
 2. Select **Direct** to trace the 08:00 Bayside train. It arrives eight minutes later and avoids the transfer.
