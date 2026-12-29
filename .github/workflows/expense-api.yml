@@ -9,21 +9,16 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 6
     defaults:
       run:
         working-directory: expense-api
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           dotnet-version: '10.0.x'
       - run: dotnet build
-      - run: |
-          dotnet run --no-build --no-launch-profile --urls http://127.0.0.1:5080 > server.log 2>&1 &
-          pid=$!
-          trap 'kill "$pid" 2>/dev/null || true; cat server.log' EXIT
-          for i in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:5080/expenses; then break; fi
-            sleep 1
-          done
-          python3 smoke_test.py
+      - run: python3 smoke_test.py
